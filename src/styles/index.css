@@ -1,0 +1,141 @@
+@font-face { font-family: "Montserrat"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/montserrat-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Montserrat"; font-style: normal; font-weight: 500; font-display: swap; src: url("/fonts/montserrat-latin-500-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Montserrat"; font-style: normal; font-weight: 600; font-display: swap; src: url("/fonts/montserrat-latin-600-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Montserrat"; font-style: normal; font-weight: 700; font-display: swap; src: url("/fonts/montserrat-latin-700-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Barlow Condensed"; font-style: normal; font-weight: 700; font-display: swap; src: url("/fonts/barlow-condensed-latin-700-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Cinzel"; font-style: normal; font-weight: 600; font-display: swap; src: url("/fonts/cinzel-latin-600-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+/* metric-matched fallbacks reduce layout shift while web fonts load */
+@font-face { font-family: "Montserrat Fallback"; src: local("Arial"); size-adjust: 112%; ascent-override: 86%; descent-override: 22%; line-gap-override: 0%; }
+@font-face { font-family: "Barlow Condensed Fallback"; src: local("Arial Narrow"), local("Arial"); size-adjust: 82%; ascent-override: 110%; descent-override: 28%; }
+@import "tailwindcss";
+
+/* ──────────────────────────────────────────────────────────────
+   DESIGN TOKENS — Surplus Gym & Fitness (redesign)
+   Single source of truth. Components reference these via Tailwind
+   utilities (bg-ink, text-muted, rounded-sm, shadow-card, ...).
+   ────────────────────────────────────────────────────────────── */
+@theme {
+  /* Brand */
+  --color-ink: #0e0e0e;          /* primary dark surface, body text on light */
+  --color-iron-900: #161616;
+  --color-iron-800: #222220;
+  --color-iron-700: #33332f;
+  --color-iron-600: #4a4a45;
+  --color-paper: #fbfaf7;        /* default light surface */
+  --color-concrete-50: #f4f3ef;  /* warm off-white from warehouse tiles */
+  --color-concrete-100: #ebe9e3;
+  --color-concrete-200: #dcd9d1;
+  --color-concrete-300: #c4c0b6;
+  --color-signal: #c2361a;       /* single accent: primary action + price */
+  --color-signal-hover: #a82e15;
+  --color-signal-soft: #f9e4dd;
+  --color-signal-on-dark: #ff8a6a;
+
+  /* Text */
+  --color-fg: #0e0e0e;
+  --color-muted: #5c5c58;        /* 6.4:1 on paper */
+  --color-fg-inverse: #fbfaf7;
+  --color-muted-inverse: #a3a3a0;/* 7.1:1 on iron-900 */
+
+  /* Lines */
+  --color-line: #dcd9d1;
+  --color-line-strong: #c4c0b6;
+  --color-line-inverse: #33332f;
+
+  /* Semantic */
+  --color-success: #1f7a44;
+  --color-success-soft: #e3f1e8;
+  --color-warning: #8a5a00;
+  --color-warning-soft: #fbf0d9;
+  --color-danger: #b42318;
+  --color-danger-soft: #fbe4e2;
+  --color-info: #1d5fa8;
+  --color-info-soft: #e2ecf8;
+
+  /* Typography */
+  --font-sans: "Montserrat", "Montserrat Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Barlow Condensed", "Barlow Condensed Fallback", "Arial Narrow", ui-sans-serif, sans-serif;
+  --font-wordmark: "Cinzel", "Trajan Pro", Georgia, serif;
+
+  --text-xs: 0.8125rem;   --text-xs--line-height: 1.25rem;     /* 13 */
+  --text-sm: 0.875rem;    --text-sm--line-height: 1.375rem;    /* 14 */
+  --text-base: 1rem;      --text-base--line-height: 1.625rem;  /* 16 */
+  --text-lg: 1.125rem;    --text-lg--line-height: 1.75rem;     /* 18 */
+  --text-xl: 1.375rem;    --text-xl--line-height: 1.875rem;    /* 22 */
+  --text-2xl: 1.75rem;    --text-2xl--line-height: 2.125rem;   /* 28 */
+  --text-3xl: 2.25rem;    --text-3xl--line-height: 2.5rem;     /* 36 */
+  --text-4xl: 3rem;       --text-4xl--line-height: 3.125rem;   /* 48 */
+  --text-5xl: 4rem;       --text-5xl--line-height: 4rem;       /* 64 */
+  --text-6xl: 5.5rem;     --text-6xl--line-height: 5.25rem;    /* 88 */
+
+  /* Radii — deliberately tight: industrial, not bubbly */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+
+  /* Elevation */
+  --shadow-card: 0 1px 0 rgb(14 14 14 / 0.06), 0 1px 2px rgb(14 14 14 / 0.06);
+  --shadow-raised: 0 2px 4px rgb(14 14 14 / 0.06), 0 12px 24px -8px rgb(14 14 14 / 0.18);
+  --shadow-overlay: 0 24px 48px -12px rgb(14 14 14 / 0.35);
+
+  /* Layout */
+  --container-page: 80rem;     /* 1280 */
+  --container-prose: 42rem;
+  --breakpoint-xs: 24rem;      /* 384 */
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --animate-spin: spin 0.8s linear infinite;
+}
+
+:root {
+  --dur-micro: 150ms;   /* hover/press */
+  --dur-standard: 240ms;/* menus, tabs, accordions */
+  --dur-large: 400ms;   /* modals, page reveals */
+  --header-h: 4rem;
+  color-scheme: light;
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--header-h) + 1rem); }
+  body {
+    @apply bg-paper text-fg font-sans antialiased;
+    font-feature-settings: "tnum" 0;
+  }
+  h1, h2, h3, h4, h5, h6 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--color-signal); color: white; }
+  :focus-visible { outline: 3px solid var(--color-signal); outline-offset: 2px; border-radius: 2px; }
+  .on-dark :focus-visible { outline-color: var(--color-signal-on-dark); }
+  img { max-width: 100%; height: auto; }
+}
+
+@layer components {
+  .container-page { @apply mx-auto w-full max-w-(--container-page) px-4 sm:px-6 lg:px-8; }
+  .eyebrow { @apply font-sans text-xs font-semibold uppercase tracking-[0.14em]; }
+  .display { @apply font-display font-bold uppercase leading-[0.92] tracking-[0.005em]; }
+  .tabular { font-variant-numeric: tabular-nums; }
+  .link { @apply underline decoration-1 underline-offset-[3px] transition-colors duration-150 hover:decoration-2; }
+  .skip-link { @apply sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-ink focus:px-4 focus:py-3 focus:text-paper; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+/* ── Case study (Nexivologics editorial presentation — separate from the client brand) ── */
+@font-face { font-family: "Instrument Serif"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/instrument-serif-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Instrument Serif"; font-style: italic; font-weight: 400; font-display: swap; src: url("/fonts/instrument-serif-latin-400-italic.woff2") format("woff2"); }
+@font-face { font-family: "Inter Variable"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("/fonts/inter-latin-wght-normal.woff2") format("woff2"); }
+.cs-root { font-family: "Inter Variable", ui-sans-serif, system-ui, sans-serif; background: #f3f1ec; color: #111318; font-feature-settings: "ss01", "cv11"; }
+.cs-root :focus-visible { outline: 3px solid #2537d9; outline-offset: 2px; }
+.cs-dark :focus-visible { outline-color: #9aa6ff; }
+.cs-container { margin-inline: auto; width: 100%; max-width: 84rem; padding-inline: 1.25rem; }
+@media (min-width: 768px) { .cs-container { padding-inline: 2.5rem; } }
+.cs-display { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; letter-spacing: -0.01em; }
+.cs-display em { font-style: italic; }
+.cs-mono { font-family: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace; letter-spacing: 0.02em; }
+.cs-scroll { scrollbar-width: thin; }
+.cs-range::-webkit-slider-thumb { width: 44px; height: 100%; }

@@ -1,0 +1,491 @@
+{
+  "title": "Surplus Gym & Fitness — Website Redesign & UI/UX Case Study",
+  "slug": "surplus-gym-fitness-redesign",
+  "businessName": "Surplus Gym & Fitness",
+  "industry": "Retail — used commercial fitness equipment",
+  "classification": "Independent concept redesign (uncommissioned)",
+  "year": 2026,
+  "shortDescription": "A used gym-equipment store rebuilt around search, honest pricing and accessible checkout.",
+  "detailedOverview": "Surplus Gym & Fitness resells machines from gyms that upgrade. Its site had good raw material — real photos, honest condition scores — undermined by the experience: no search or filters, listing prices that disagreed with product pages, sold items shown as available, delivery costs buried in a tiny dropdown, and two funnels that dead-ended. Nexivologics audited the live site, reviewed four competitors, and designed an inventory-first experience: brand and type filters, product pages that put price, condition and the full delivered total on the surface, a wish list that actually saves, and a guided sell flow. The result is fully built in React and TypeScript on a token-based design system, with automated accessibility violations reduced from 121 to 0.",
+  "problemStatement": "About 85 one-off listings sat on a single page with no search or filters; listing prices contradicted product pages on 7 items; 13 sold items still showed prices; delivery totals and card fees were hidden; the wish-list and sell flows dead-ended; axe-core found 121 WCAG violations across five pages.",
+  "proposedSolution": "An inventory-first redesign: search plus type, brand, price and availability filters with URL state; product pages with a condition meter and delivery radio cards that show the full total including card surcharge; a wish list split into Saved and Request; a 3-step sell form; contact details on every page; a token-based design system, all built and tested.",
+  "servicesDemonstrated": [
+    "UX audit",
+    "Competitor research",
+    "Information architecture",
+    "UI design",
+    "Design system",
+    "Front-end engineering",
+    "Accessibility",
+    "QA & testing"
+  ],
+  "technologyStack": [
+    "React 19",
+    "TypeScript",
+    "Vite",
+    "Tailwind CSS v4",
+    "Motion",
+    "Lucide",
+    "React Router",
+    "Playwright",
+    "axe-core",
+    "Lighthouse"
+  ],
+  "thumbnail": "/portfolio-assets/thumbnail.jpg",
+  "coverImage": "/portfolio-assets/cover.jpg",
+  "socialImage": "/portfolio-assets/social-share.jpg",
+  "screenshots": {
+    "desktop": [
+      "/public/portfolio-assets/desktop/checkout_d_01.webp",
+      "/public/portfolio-assets/desktop/checkout_d_errors.webp",
+      "/public/portfolio-assets/desktop/contact_d_01.webp",
+      "/public/portfolio-assets/desktop/home_d_hero.webp",
+      "/public/portfolio-assets/desktop/home_t_hero.webp",
+      "/public/portfolio-assets/desktop/list_d_01.webp",
+      "/public/portfolio-assets/desktop/list_d_filtered.webp",
+      "/public/portfolio-assets/desktop/list_t_01.webp",
+      "/public/portfolio-assets/desktop/pdp_d_01.webp",
+      "/public/portfolio-assets/desktop/pdp_d_purchase.webp",
+      "/public/portfolio-assets/desktop/pdp_d_sold.webp",
+      "/public/portfolio-assets/desktop/pdp_t_01.webp",
+      "/public/portfolio-assets/desktop/policies_d_01.webp",
+      "/public/portfolio-assets/desktop/sell_d_01.webp",
+      "/public/portfolio-assets/desktop/wish_d_saved.webp"
+    ],
+    "mobile": [
+      "/public/portfolio-assets/mobile/home_m_01.webp",
+      "/public/portfolio-assets/mobile/list_m_01.webp",
+      "/public/portfolio-assets/mobile/list_m_filters.webp",
+      "/public/portfolio-assets/mobile/nav_m_open.webp",
+      "/public/portfolio-assets/mobile/pdp_m_01.webp",
+      "/public/portfolio-assets/mobile/pdp_m_purchase.webp",
+      "/public/portfolio-assets/mobile/sell_m_01.webp",
+      "/public/portfolio-assets/mobile/wish_m_saved.webp"
+    ],
+    "fullPage": [
+      "/public/portfolio-assets/full-page/ds_d_full.webp",
+      "/public/portfolio-assets/full-page/home_d_full.webp",
+      "/public/portfolio-assets/full-page/home_m_full.webp",
+      "/public/portfolio-assets/full-page/list_d_full.webp",
+      "/public/portfolio-assets/full-page/pdp_d_full.webp"
+    ],
+    "designSystem": [
+      "/public/portfolio-assets/design-system/buttons-preview.jpg",
+      "/public/portfolio-assets/design-system/ds_d_buttons.webp"
+    ]
+  },
+  "recordings": [
+    "/public/portfolio-assets/recordings/checkout.mp4",
+    "/public/portfolio-assets/recordings/filtering.gif",
+    "/public/portfolio-assets/recordings/filtering.mp4",
+    "/public/portfolio-assets/recordings/mobile.mp4",
+    "/public/portfolio-assets/recordings/purchase.gif",
+    "/public/portfolio-assets/recordings/purchase.mp4",
+    "/public/portfolio-assets/recordings/sell.mp4"
+  ],
+  "beforeAfterComparisons": [
+    {
+      "id": "hero",
+      "title": "Homepage hero & calls to action",
+      "area": "Home · desktop 1440",
+      "original": "/original-screenshots/home_d_01.jpg",
+      "redesign": "/redesigned-screenshots/home_d_hero.webp",
+      "annotatedImage": "/portfolio-assets/annotated/hero.png",
+      "problems": [
+        "Three equally weighted outlined buttons compete; none reads as the main path.",
+        "The hero image is a generic collage that says nothing about used, inspected inventory.",
+        "The emphasis word is the lowest-contrast part of the headline."
+      ],
+      "uiImprovements": [
+        "Filled signal-red primary button + outlined secondary; consistent 12px gap, aligned to the text column.",
+        "Headline set in Barlow Condensed at 100px; the accent word uses the on-dark signal tint (8.4:1 contrast) rather than grey.",
+        "The stock collage is replaced by the business's own warehouse photo, uncropped."
+      ],
+      "uxImprovements": [
+        "The main journey (browse inventory) is unambiguous; selling is one level down, not removed.",
+        "The price card gives a concrete example of the value proposition and a one-click path into a product.",
+        "Three short facts (pickup/curbside, condition scores, appointments) answer the first questions on desktop."
+      ],
+      "rationale": "Used-equipment buyers arrive to look at machines. Leading with one real machine at a real price proves the “fraction of the cost” promise better than a slogan, and a single filled button removes the need to choose.",
+      "expectedImpact": {
+        "user": "Faster orientation: what the business sells and where to start is visible without scrolling.",
+        "business": "Clearer path from landing to product pages, where purchases and enquiries happen."
+      }
+    },
+    {
+      "id": "discovery",
+      "title": "Equipment discovery: search, filters & categories",
+      "area": "View Equipment → Shop · desktop 1440",
+      "original": "/original-screenshots/list_d_02.jpg",
+      "redesign": "/redesigned-screenshots/list_d_01.webp",
+      "annotatedImage": "/portfolio-assets/annotated/discovery.png",
+      "problems": [
+        "Finding one machine means scrolling ~7,800px and reading every caption.",
+        "The only shortcuts (category icons) are broken.",
+        "Categories don't match their contents."
+      ],
+      "uiImprovements": [
+        "Two-column layout: 240px filter rail + responsive 1–3 column grid.",
+        "Filter groups separated by hairlines and small-caps legends; counts in tabular figures.",
+        "Active filters appear as removable dark chips with a “Clear all” tertiary action."
+      ],
+      "uxImprovements": [
+        "Search, type, brand (the way buyers think: “a Hammer Strength curl”) and price filters update results instantly.",
+        "All filter state lives in the URL, so results can be shared and “Back to results” restores them.",
+        "Sold items are hidden by default but can be shown; empty results offer “Request an item” instead of a dead end."
+      ],
+      "rationale": "Every competitor reviewed lets buyers browse by type and brand. The original's data already had brands in the titles; structuring it turns a long scroll into a two-click query.",
+      "expectedImpact": {
+        "user": "Example journey “Hammer Strength or Cybex under $1,500” goes from scanning ~85 captions to 3 filter clicks.",
+        "business": "Less abandonment on the catalogue; shareable filtered links for phone and email sales conversations."
+      }
+    },
+    {
+      "id": "cards",
+      "title": "Product cards",
+      "area": "Listing tiles · desktop",
+      "original": "/original-screenshots/list_d_captions_crop.png",
+      "redesign": "/redesigned-screenshots/cards_d.webp",
+      "annotatedImage": "/portfolio-assets/annotated/cards.png",
+      "problems": [
+        "Captions sit on busy photos and fail contrast.",
+        "Sold items look identical to available ones.",
+        "Price, brand and model are mashed into one caption with inconsistent casing."
+      ],
+      "uiImprovements": [
+        "Text moved off the photo into a white card body; brand as a small-caps eyebrow, model as the title, price as the largest element.",
+        "Former price struck through with the saving calculated beside it.",
+        "Condition scores shown as “10/10 · 7/10” in tabular numerals; resistance type as a badge."
+      ],
+      "uxImprovements": [
+        "The whole card is one link; the save heart is a separate 44px control with a toast confirming the action.",
+        "Sold items show a “Sold” badge, greyscale photo and struck price — never a live-looking price."
+      ],
+      "rationale": "In a catalogue of one-off machines, the card is the decision surface. Buyers compare price, brand and condition; each now has a fixed position so the eye can scan a row.",
+      "expectedImpact": {
+        "user": "Readable at a glance on any photo; honest availability.",
+        "business": "Fewer “is this still available?” enquiries about sold machines."
+      }
+    },
+    {
+      "id": "pdp",
+      "title": "Product detail",
+      "area": "Product page · desktop 1440",
+      "original": "/original-screenshots/pdp_d_01.jpg",
+      "redesign": "/redesigned-screenshots/pdp_d_01.webp",
+      "annotatedImage": "/portfolio-assets/annotated/pdp.png",
+      "problems": [
+        "The visual hierarchy inverts: the old price outshouts the current one.",
+        "Mixed typefaces and decoration make the page feel unmaintained.",
+        "Product pages are dead ends."
+      ],
+      "uiImprovements": [
+        "Single type family for UI (Montserrat) with tabular price figures; price in the accent colour at 36px.",
+        "Gallery with thumbnails, keyboard arrows and a 300ms cross-fade; sticky on desktop while the buying panel scrolls.",
+        "Specifications as a definition list; empty template fields from the original are omitted instead of shown blank."
+      ],
+      "uxImprovements": [
+        "Breadcrumb, back-to-results and “You might also like” remove dead ends.",
+        "Missing dimensions get an “Ask us — we'll measure it” prompt rather than empty placeholders.",
+        "Buying details (condition scale, deposits, returns, card surcharge) sit in an accordion at the point of decision."
+      ],
+      "rationale": "The business's honest data — functional vs cosmetic scores — is a trust asset that was buried in a bullet list. Visualising it and fixing the price hierarchy lets the page sell the machine on facts.",
+      "expectedImpact": {
+        "user": "Understands price, condition and terms without leaving the page.",
+        "business": "More confident purchases; fewer pre-sale questions about basics."
+      }
+    },
+    {
+      "id": "purchase",
+      "title": "Pickup, delivery & price clarity",
+      "area": "Purchase panel · desktop 1440",
+      "original": "/original-screenshots/pdp_d_02_purchase.jpg",
+      "redesign": "/redesigned-screenshots/pdp_d_purchase.webp",
+      "annotatedImage": "/portfolio-assets/annotated/purchase.png",
+      "problems": [
+        "The real cost is only discoverable by opening a dropdown and doing arithmetic.",
+        "The fee is disclosed after the call to action, in unreadable type.",
+        "Touch targets are below the WCAG 2.2 24px minimum."
+      ],
+      "uiImprovements": [
+        "Radio cards with a 2px selected border; surcharge right-aligned in tabular numerals.",
+        "Summary as a definition list: item, delivery, card surcharge, total.",
+        "Buttons share one row on desktop and stack full-width on mobile."
+      ],
+      "uxImprovements": [
+        "Price transparency before commitment: switching delivery or card payment recalculates instantly.",
+        "“Ask about this machine” opens a pre-filled modal (focus-trapped, Escape to close), so questions don't require leaving the page.",
+        "Deposit holds (where offered) show “due today” and the balance at collection."
+      ],
+      "rationale": "For $1–5k purchases with freight, surprise costs are the main reason to hesitate. Showing totals inline is the single highest-value change on the page.",
+      "expectedImpact": {
+        "user": "No surprise fees; total known before checkout.",
+        "business": "Fewer abandoned PayPal sessions and fee disputes (expected — not measured)."
+      }
+    },
+    {
+      "id": "mobile-purchase",
+      "title": "Mobile purchase controls",
+      "area": "Product page · mobile 375",
+      "original": "/original-screenshots/pdp_m_02_purchase.jpg",
+      "redesign": "/redesigned-screenshots/pdp_m_purchase.webp",
+      "annotatedImage": "/portfolio-assets/annotated/mobile-purchase.png",
+      "problems": [
+        "Controls are too small to tap reliably.",
+        "Type breaks mid-word."
+      ],
+      "uiImprovements": [
+        "All interactive elements ≥44px tall; body copy never below 13px.",
+        "`text-wrap: pretty` and balanced headings prevent orphans and broken words."
+      ],
+      "uxImprovements": [
+        "Thumb-reachable, full-width actions; labels are part of the tap target."
+      ],
+      "rationale": "Most home-gym buyers will compare machines on a phone. Purchase controls must be as easy as browsing.",
+      "expectedImpact": {
+        "user": "Fewer mis-taps and zoom-to-read moments.",
+        "business": "Mobile purchases become realistic rather than an email fallback."
+      }
+    },
+    {
+      "id": "sold",
+      "title": "Sold items",
+      "area": "Sold state · desktop 1440",
+      "original": "/original-screenshots/soldout_d_01.jpg",
+      "redesign": "/redesigned-screenshots/pdp_d_sold.webp",
+      "annotatedImage": "/portfolio-assets/annotated/sold.png",
+      "problems": [
+        "13 listing tiles show a live price but open a generic “just sold” page.",
+        "Buyers lose context about what they clicked."
+      ],
+      "uiImprovements": [
+        "Sold products keep their page: greyscale photo, struck price, dark “Sold” badge."
+      ],
+      "uxImprovements": [
+        "Sold items are excluded from results by default (toggle to include).",
+        "The alert action carries the item name into the request form so the buyer doesn't retype it."
+      ],
+      "rationale": "A sale is good news for the business; it shouldn't feel like an error to the next buyer. Turning it into a lead (an alert request) keeps the visitor.",
+      "expectedImpact": {
+        "user": "No bait-and-switch feeling; a clear next step.",
+        "business": "Sold listings generate demand signals instead of bounces."
+      }
+    },
+    {
+      "id": "wishlist",
+      "title": "Wish list: saved items vs. requests",
+      "area": "Wish list · desktop 1440",
+      "original": "/original-screenshots/wish_d_01.jpg",
+      "redesign": "/redesigned-screenshots/wish_d_saved.webp",
+      "annotatedImage": "/portfolio-assets/annotated/wishlist.png",
+      "problems": [
+        "The label promises saving; the feature is an enquiry form.",
+        "There is no way to shortlist machines while comparing."
+      ],
+      "uiImprovements": [
+        "Heading on a plain surface; accessible tabs with a sliding underline (240ms)."
+      ],
+      "uxImprovements": [
+        "Hearts on cards and product pages save instantly (persisted in the browser) with a header counter.",
+        "The request form keeps the original fields, adds an optional type, and gives format hints and inline validation.",
+        "“Ask about these items” pre-fills the contact form with the shortlist."
+      ],
+      "rationale": "The business vocabulary (“Wish list”) was kept because returning customers know it — but it now does what the word implies, while the request feature is preserved and labelled honestly.",
+      "expectedImpact": {
+        "user": "Can shortlist and compare; understands what each form does.",
+        "business": "Shortlists turn into one multi-item enquiry instead of several emails."
+      }
+    },
+    {
+      "id": "sell",
+      "title": "Sell your equipment",
+      "area": "Sell flow · desktop",
+      "original": "/original-screenshots/sell_d_02_deadend.jpg",
+      "redesign": "/redesigned-screenshots/sell_d_01.webp",
+      "annotatedImage": "/portfolio-assets/annotated/sell.png",
+      "problems": [
+        "Users make a meaningless choice (region) and then hit a dead end.",
+        "Page title “SELL 2” is visible in the browser tab."
+      ],
+      "uiImprovements": [
+        "Step indicator with completed-state checks; region radio cards; drag-or-choose photo picker with previews."
+      ],
+      "uxImprovements": [
+        "All information the team needs (region, equipment list, timeline, photos, contact) is collected in one guided form with validation.",
+        "Unsupported regions get a clear alternative (email) up front."
+      ],
+      "rationale": "Facility sellers are the supply side of the business. A working intake form is as important as checkout.",
+      "expectedImpact": {
+        "user": "Can submit a complete equipment list in a couple of minutes.",
+        "business": "Structured, comparable sell leads instead of free-form emails (demo — not connected)."
+      }
+    },
+    {
+      "id": "contact",
+      "title": "Visit & contact",
+      "area": "Locations → Visit & contact · desktop",
+      "original": "/original-screenshots/locations_d_01.jpg",
+      "redesign": "/redesigned-screenshots/contact_d_01.webp",
+      "annotatedImage": "/portfolio-assets/annotated/contact.png",
+      "problems": [
+        "Label mismatch between navigation and page.",
+        "Essential visit information is buried."
+      ],
+      "uiImprovements": [
+        "Dark address card as the visual anchor; separate cards for the two email addresses by purpose."
+      ],
+      "uxImprovements": [
+        "Contact details are also in the utility bar, footer and mobile menu on every page.",
+        "The form pre-fills when arriving from a product, shortlist or saved items."
+      ],
+      "rationale": "Buyers of large machines often want to see them first; making the appointment-only visit easy is part of the sales process.",
+      "expectedImpact": {
+        "user": "Address, hours and phone are one glance away.",
+        "business": "More booked visits and calls (expected)."
+      }
+    },
+    {
+      "id": "mobile-nav",
+      "title": "Mobile navigation",
+      "area": "Menu · mobile 375",
+      "original": "/original-screenshots/nav_m_open.jpg",
+      "redesign": "/redesigned-screenshots/nav_m_open.webp",
+      "annotatedImage": "/portfolio-assets/annotated/mobile-nav.png",
+      "problems": [
+        "The menu offers only page links; the most common mobile action — calling — isn't there."
+      ],
+      "uiImprovements": [
+        "Dark drawer slides in (320ms), backdrop dims the page; focus is trapped and returns to the menu button."
+      ],
+      "uxImprovements": [
+        "Search, navigation and contact in one place; closes automatically on navigation."
+      ],
+      "rationale": "On a phone, “call about this machine” is often the conversion. It belongs in the menu.",
+      "expectedImpact": {
+        "user": "One tap to call from anywhere.",
+        "business": "More phone enquiries from mobile visitors (expected)."
+      }
+    },
+    {
+      "id": "mobile-home",
+      "title": "Mobile homepage",
+      "area": "Home · mobile 375",
+      "original": "/original-screenshots/home_m_01.jpg",
+      "redesign": "/redesigned-screenshots/home_m_01.webp",
+      "annotatedImage": "/portfolio-assets/annotated/mobile-home.png",
+      "problems": [
+        "Text-first layout delays the inventory.",
+        "No clear primary action."
+      ],
+      "uiImprovements": [
+        "Left-aligned copy at 16/28, 52px headline; desktop-only facts hidden on small screens."
+      ],
+      "uxImprovements": [
+        "Inventory and the main action come first; supporting information moves further down."
+      ],
+      "rationale": "Inventory first, at every breakpoint.",
+      "expectedImpact": {
+        "user": "Gets to equipment faster on a phone.",
+        "business": "Higher click-through from mobile landing (expected)."
+      }
+    },
+    {
+      "id": "footer",
+      "title": "Footer",
+      "area": "Footer · desktop 1440",
+      "original": "/original-screenshots/home_d_04.jpg",
+      "redesign": "/redesigned-screenshots/home_d_footer.webp",
+      "annotatedImage": "/portfolio-assets/annotated/footer.png",
+      "problems": [
+        "The footer carries no contact information and one broken link."
+      ],
+      "uiImprovements": [
+        "Four-column footer with small-caps group labels; brands appear as real filter links on the homepage instead of a logo collage."
+      ],
+      "uxImprovements": [
+        "Every link verified by automated tests; reviews link opens Google in a new tab and says so."
+      ],
+      "rationale": "Footers are where people look for contact details and terms; they should always answer “how do I reach you?”.",
+      "expectedImpact": {
+        "user": "Contact and policies always one scroll away.",
+        "business": "Fewer lost leads from unreachable pages."
+      }
+    }
+  ],
+  "keyUIImprovements": [
+    "Clear button hierarchy: one filled primary action per context",
+    "Text moved off photos into structured cards (brand, model, price, saving, condition)",
+    "Price as the dominant element; consistent type system (Montserrat + Barlow Condensed)",
+    "Business's own warehouse photography replaces stock collage",
+    "Accessible contrast, focus states and 44px touch targets"
+  ],
+  "keyUXImprovements": [
+    "Search, type/brand/price/availability filters with shareable URLs",
+    "Delivered total including card surcharge shown before checkout",
+    "Sold items hidden by default and converted into alert requests",
+    "Wish list that saves items, separate from item requests",
+    "Working 3-step sell flow instead of an email dead end",
+    "Contact details and tap-to-call on every page"
+  ],
+  "expectedBusinessBenefits": [
+    "Fewer abandoned purchases (expected)",
+    "Fewer pre-sale emails about availability and delivery cost (expected)",
+    "More product views per session (expected)",
+    "More sell-side leads (expected)",
+    "More mobile calls (expected)"
+  ],
+  "verifiedMetrics": {
+    "testDate": "2026-12-03",
+    "axeViolations": {
+      "original": 121,
+      "redesign": 0,
+      "pages": [
+        "Home",
+        "Listing",
+        "Product",
+        "Wish list",
+        "Contact"
+      ],
+      "tool": "axe-core 4.10 (WCAG 2.x A/AA rules)"
+    },
+    "lighthouseRedesign": {
+      "home": {
+        "mobilePerformance": 88,
+        "desktopPerformance": 100,
+        "accessibility": 100,
+        "bestPractices": 100
+      },
+      "shop": {
+        "mobilePerformance": 90,
+        "desktopPerformance": 100,
+        "accessibility": 100,
+        "bestPractices": 100
+      },
+      "product": {
+        "mobilePerformance": 88,
+        "desktopPerformance": 100,
+        "accessibility": 100,
+        "bestPractices": 100
+      },
+      "cls": 0,
+      "seoNote": "SEO 58 because pages are intentionally noindex"
+    },
+    "journeyTests": "27/27 passed",
+    "responsiveWidthsTested": [
+      320,
+      375,
+      390,
+      768,
+      1024,
+      1280,
+      1440,
+      1920
+    ],
+    "notes": "Original Lighthouse not measured (domain blocked from test environment); original homepage LCP 0.8 s / CLS 0.004 via browser Performance API, warm cache."
+  },
+  "originalWebsiteUrl": "https://www.surplusgymequipment.com/",
+  "liveDemoUrl": null,
+  "caseStudyUrl": null,
+  "deploymentNote": "Not deployed. Set liveDemoUrl to the deployment root and caseStudyUrl to <root>/case-study after publishing.",
+  "disclosure": "An independent website redesign and UX exploration by Nexivologics. This project was not commissioned by or affiliated with the original business and is presented as a demonstration of our design and engineering capabilities."
+}

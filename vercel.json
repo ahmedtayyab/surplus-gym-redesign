@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [{ "source": "/((?!assets/|fonts/|images/|case-study/|original-screenshots/|redesigned-screenshots/|portfolio-assets/|favicon).*)", "destination": "/index.html" }],
+  "headers": [
+    { "source": "/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] },
+    { "source": "/case-study", "headers": [{ "key": "X-Robots-Tag", "value": "index, follow" }] },
+    { "source": "/(assets|fonts)/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] }
+  ]
+}
