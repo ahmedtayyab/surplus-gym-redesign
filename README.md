@@ -10,6 +10,8 @@ An independent, uncommissioned redesign of [surplusgymequipment.com](https://www
 | `/case-study` | Nexivologics case study (indexable). |
 | `/design-system` | Live component and token documentation. |
 
+**Live:** https://surplus-gym-redesign.vercel.app/ · Case study: https://surplus-gym-redesign.vercel.app/case-study · Design system: https://surplus-gym-redesign.vercel.app/design-system
+
 ## Stack
 Vite 8 · React 19 · TypeScript · Tailwind CSS v4 · Motion · Lucide · React Router 7. Static SPA, no backend, no paid services.
 

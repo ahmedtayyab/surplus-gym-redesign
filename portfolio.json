@@ -484,8 +484,13 @@
     "notes": "Original Lighthouse not measured (domain blocked from test environment); original homepage LCP 0.8 s / CLS 0.004 via browser Performance API, warm cache."
   },
   "originalWebsiteUrl": "https://www.surplusgymequipment.com/",
-  "liveDemoUrl": null,
-  "caseStudyUrl": null,
-  "deploymentNote": "Not deployed. Set liveDemoUrl to the deployment root and caseStudyUrl to <root>/case-study after publishing.",
-  "disclosure": "An independent website redesign and UX exploration by Nexivologics. This project was not commissioned by or affiliated with the original business and is presented as a demonstration of our design and engineering capabilities."
+  "liveDemoUrl": "https://surplus-gym-redesign.vercel.app/",
+  "caseStudyUrl": "https://surplus-gym-redesign.vercel.app/case-study",
+  "deploymentNote": "Deployed on Vercel (free tier) from GitHub main, 3 Dec 2026. Business pages send X-Robots-Tag: noindex; /case-study is indexable.",
+  "disclosure": "An independent website redesign and UX exploration by Nexivologics. This project was not commissioned by or affiliated with the original business and is presented as a demonstration of our design and engineering capabilities.",
+  "designSystemUrl": "https://surplus-gym-redesign.vercel.app/design-system",
+  "repository": "https://github.com/ahmedtayyab/surplus-gym-redesign",
+  "thumbnailUrl": "https://surplus-gym-redesign.vercel.app/portfolio-assets/thumbnail.jpg",
+  "coverImageUrl": "https://surplus-gym-redesign.vercel.app/portfolio-assets/cover.jpg",
+  "socialImageUrl": "https://surplus-gym-redesign.vercel.app/portfolio-assets/social-share.jpg"
 }

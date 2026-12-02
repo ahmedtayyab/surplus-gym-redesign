@@ -25,7 +25,7 @@ _Last updated: 3 Dec 2026 — all phases complete._
 - Business pages noindex + demo banner; only `/case-study` indexable.
 
 ## Open items / next steps
-- Not deployed (needs authorization). After deploying, fill `liveDemoUrl` / `caseStudyUrl` in `portfolio.json`.
+- ✅ Deployed to Vercel: https://surplus-gym-redesign.vercel.app (auto-deploys from GitHub `main`). Verified 3 Dec 2026: all routes and assets 200; noindex on business pages, index on /case-study.
 - Get permission for the business's photos and data before public publication (`docs/ASSETS.md`).
 - Optional: prerender routes to cut mobile LCP (business pages 3.2–3.5 s, case study 5.3 s under Lighthouse throttling).
 - Optional: re-capture original screenshots at full resolution if the domain is allow-listed for the workspace.
