@@ -7,15 +7,15 @@ import { cn } from "../../lib/cn";
 export function CSSection({ n, id, kicker, title, intro, children, tone = "paper" }: { n: string; id: string; kicker: string; title: ReactNode; intro?: ReactNode; children?: ReactNode; tone?: "paper" | "ink" | "white" }) {
   return (
     <section id={id} aria-labelledby={`${id}-t`} className={cn("scroll-mt-20 border-t", tone === "ink" ? "cs-dark border-white/10 bg-[#111318] text-[#f3f1ec]" : tone === "white" ? "border-black/10 bg-white" : "border-black/10")}>
-      <div className="cs-container py-20 md:py-28">
-        <div className="grid gap-6 md:grid-cols-[9rem_1fr]">
+      <div className="cs-container py-16 md:py-20">
+        <div className="grid gap-4 md:grid-cols-[9rem_1fr] md:gap-6">
           <p className={cn("cs-mono text-sm", tone === "ink" ? "text-white/70" : "text-black/65")}>{n} — {kicker}</p>
           <div>
-            <h2 id={`${id}-t`} className="cs-display max-w-4xl text-[2.6rem] leading-[1.02] md:text-6xl">{title}</h2>
-            {intro && <div className={cn("mt-6 max-w-2xl text-lg leading-8", tone === "ink" ? "text-white/75" : "text-black/70")}>{intro}</div>}
+            <h2 id={`${id}-t`} className="cs-display max-w-3xl text-[2.25rem] leading-[1.04] md:text-5xl">{title}</h2>
+            {intro && <div className={cn("mt-5 max-w-2xl text-base leading-7 md:text-[1.0625rem] md:leading-8", tone === "ink" ? "text-white/75" : "text-black/70")}>{intro}</div>}
           </div>
         </div>
-        {children && <div className="mt-14">{children}</div>}
+        {children && <div className="mt-12">{children}</div>}
       </div>
     </section>
   );
@@ -106,12 +106,12 @@ export function ComparisonBlock({ c, index }: { c: Comparison; index: number }) 
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}
       transition={{ duration: 0.5, ease: [0.2, 0.8, 0.2, 1] }}
-      className="scroll-mt-24 border-t border-black/10 py-16 first:border-t-0 first:pt-0"
+      className="scroll-mt-24 border-t border-black/10 py-14 first:border-t-0 first:pt-0"
     >
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="cs-mono text-xs text-black/65">08.{String(index + 1).padStart(2, "0")} · {c.area} · Audit {c.audit.join(", ")}</p>
-          <h3 className="cs-display mt-2 text-4xl md:text-5xl">{c.title}</h3>
+          <h3 className="cs-display mt-2 text-3xl md:text-4xl">{c.title}</h3>
         </div>
         {sameRatio && (
           <div role="group" aria-label="View" className="flex rounded-full border border-black/15 p-1 text-sm">

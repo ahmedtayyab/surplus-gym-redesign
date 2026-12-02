@@ -29,14 +29,14 @@ function SideNav() {
     return () => obs.disconnect();
   }, []);
   return (
-    <nav aria-label="Case study sections" className="fixed left-5 top-1/2 z-30 hidden -translate-y-1/2 2xl:block">
-      <ol className="space-y-1.5 text-xs">
+    <nav aria-label="Case study sections" className="fixed left-4 top-1/2 z-30 hidden -translate-y-1/2 min-[1680px]:block">
+      <ol className="space-y-1 text-[0.6875rem]">
         {nav.map(([id, label], i) => (
-          <li key={id}>
-            <a href={`#${id}`} aria-current={active === id ? "true" : undefined} className={cn("group flex items-center gap-2 py-0.5 transition-colors", active === id ? "text-[#111318]" : "text-black/65 hover:text-black/70")}>
-              <span className={cn("h-px transition-all duration-200", active === id ? "w-6 bg-[#111318]" : "w-3 bg-black/30")} />
+          <li key={id} className="relative">
+            <a href={`#${id}`} aria-label={label} aria-current={active === id ? "true" : undefined} className={cn("group flex min-h-6 items-center gap-2 transition-colors", active === id ? "text-[#111318]" : "text-black/55 hover:text-[#111318]")}>
+              <span className={cn("h-px transition-all duration-200", active === id ? "w-5 bg-[#111318]" : "w-2.5 bg-black/30")} />
               <span className="cs-mono">{String(i + 1).padStart(2, "0")}</span>
-              <span className={cn("transition-opacity", active === id ? "opacity-100" : "opacity-0 group-hover:opacity-100")}>{label}</span>
+              <span className="pointer-events-none absolute left-full top-1/2 ml-2 -translate-y-1/2 whitespace-nowrap rounded-full bg-[#111318] px-2.5 py-1 text-[0.6875rem] text-white opacity-0 shadow-lg transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100">{label}</span>
             </a>
           </li>
         ))}
@@ -48,7 +48,7 @@ function SideNav() {
 function Stat({ value, label, note }: { value: string; label: string; note: string }) {
   return (
     <div className="border-t border-black/15 pt-4">
-      <p className="cs-display text-5xl md:text-6xl">{value}</p>
+      <p className="cs-display text-4xl md:text-5xl">{value}</p>
       <p className="mt-2 font-semibold">{label}</p>
       <p className="mt-1 text-sm text-black/60">{note}</p>
     </div>
@@ -86,6 +86,7 @@ export default function CaseStudy() {
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 200, damping: 30 });
+  useEffect(() => { const el = document.documentElement; const prev = el.style.fontSize; el.style.fontSize = "93.75%"; return () => { el.style.fontSize = prev; }; }, []);
   const smith = getProduct("cybex-smith-machine-5340")!;
   const sold = getProduct("hoist-linear-leg-press")!;
   const fade = (d = 0) => (reduce ? {} : { initial: { opacity: 0, y: 20 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.6, delay: d, ease: [0.2, 0.8, 0.2, 1] as const } });
@@ -110,11 +111,11 @@ export default function CaseStudy() {
         <section id="cover" aria-labelledby="cover-t" className="scroll-mt-20 overflow-hidden">
           <div className="cs-container pb-16 pt-14 md:pt-20">
             <motion.p {...fade()} className="cs-mono text-sm text-black/65">01 — Case study · Retail / used commercial fitness equipment · 2026</motion.p>
-            <motion.h1 {...fade(0.05)} id="cover-t" className="cs-display mt-5 max-w-5xl text-[3.2rem] leading-[0.98] sm:text-7xl md:text-8xl">
+            <motion.h1 {...fade(0.05)} id="cover-t" className="cs-display mt-5 max-w-4xl text-[2.75rem] leading-[1] sm:text-6xl md:text-7xl">
               From a scrolling catalogue to a gym-equipment shop you can <em>actually search.</em>
             </motion.h1>
             <motion.div {...fade(0.1)} className="mt-8 grid gap-8 md:grid-cols-[1.3fr_1fr] md:items-end">
-              <p className="max-w-2xl text-lg leading-8 text-black/70">
+              <p className="max-w-2xl text-base leading-7 text-black/70 md:text-lg md:leading-8">
                 A UX audit and full redesign of <strong className="text-black">Surplus Gym &amp; Fitness</strong>, a Michigan business reselling used commercial gym equipment. We rebuilt discovery, price clarity, the wish list and the sell-side funnel — and kept the brand's black-and-white character and its honest warehouse photography.
               </p>
               <div className="flex flex-wrap gap-3 md:justify-end">
@@ -211,7 +212,7 @@ export default function CaseStudy() {
           intro="28 documented findings in four categories, plus an accessibility scan and a performance check — each with evidence and severity. Full detail lives in the audit document; highlights below.">
           <div className="grid gap-6 md:grid-cols-3 lg:grid-cols-6">
             {[["Inventory & trust", 8, "2 critical"], ["Discovery & nav", 8, "3 high"], ["Conversion paths", 6, "3 high"], ["Visual design", 6, "1 high"], ["Accessibility", "121", "axe violations"], ["Performance", "Good", "LCP 0.8 s — not a weakness"]].map(([h, n, s]) => (
-              <div key={String(h)} className="rounded-[8px] bg-white p-5"><p className="cs-display text-4xl">{n}</p><p className="mt-1 text-sm font-semibold">{h}</p><p className="text-xs text-black/65">{s}</p></div>
+              <div key={String(h)} className="rounded-[8px] bg-white p-5"><p className="cs-display text-3xl">{n}</p><p className="mt-1 text-sm font-semibold">{h}</p><p className="text-xs text-black/65">{s}</p></div>
             ))}
           </div>
           <div className="mt-16 grid gap-12 lg:grid-cols-[1.2fr_1fr] [&>*]:min-w-0">
@@ -399,7 +400,7 @@ export default function CaseStudy() {
             <figure><Phone scroll src="/redesigned-screenshots/home_m_full.webp" alt="Full redesigned homepage, mobile" /><figcaption className="cs-mono mt-3 text-xs text-black/65">HOME · MOBILE</figcaption></figure>
           </div>
           <div className="mt-14 flex flex-col items-start justify-between gap-6 rounded-[12px] bg-[#111318] p-8 text-white md:flex-row md:items-center md:p-12">
-            <div><p className="cs-display text-4xl md:text-5xl">Try it yourself.</p><p className="mt-2 text-white/70">Search, filter, save, check out (simulated) and sell — everything works.</p></div>
+            <div><p className="cs-display text-3xl md:text-4xl">Try it yourself.</p><p className="mt-2 text-white/70">Search, filter, save, check out (simulated) and sell — everything works.</p></div>
             <Link to="/" className="inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-7 font-medium text-[#111318] hover:bg-[#f3f1ec]">Explore the live redesign <ArrowRight aria-hidden className="size-4" /></Link>
           </div>
         </CSSection>
@@ -475,7 +476,7 @@ export default function CaseStudy() {
           <div className="cs-container py-20">
             <p className="cs-mono text-sm text-white/70">14 — Project disclosure</p>
             <h2 id="disc-t" className="sr-only">Project disclosure</h2>
-            <p className="cs-display mt-6 max-w-4xl text-3xl leading-tight md:text-5xl">{DISCLOSURE}</p>
+            <p className="cs-display mt-6 max-w-4xl text-2xl leading-snug md:text-4xl">{DISCLOSURE}</p>
             <p className="mt-8 max-w-2xl text-sm leading-6 text-white/70">Business name, product information and photography belong to Surplus Gym &amp; Fitness and are shown for demonstration purposes only. Permission should be obtained before any public publication of this case study with those assets.</p>
             <div className="mt-12 flex flex-wrap items-center justify-between gap-6 border-t border-white/10 pt-8 text-sm">
               <p className="flex items-center gap-2 font-semibold"><span aria-hidden className="grid size-6 place-items-center rounded-[4px] bg-white text-[0.6875rem] font-bold text-[#111318]">N</span>Nexivologics</p>

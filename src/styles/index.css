@@ -132,7 +132,7 @@
 .cs-root { font-family: "Inter Variable", ui-sans-serif, system-ui, sans-serif; background: #f3f1ec; color: #111318; font-feature-settings: "ss01", "cv11"; }
 .cs-root :focus-visible { outline: 3px solid #2537d9; outline-offset: 2px; }
 .cs-dark :focus-visible { outline-color: #9aa6ff; }
-.cs-container { margin-inline: auto; width: 100%; max-width: 84rem; padding-inline: 1.25rem; }
+.cs-container { margin-inline: auto; width: 100%; max-width: 76rem; padding-inline: 1.25rem; }
 @media (min-width: 768px) { .cs-container { padding-inline: 2.5rem; } }
 .cs-display { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; letter-spacing: -0.01em; }
 .cs-display em { font-style: italic; }
